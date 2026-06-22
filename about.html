@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Alex Chen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .page-header { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 60px 0; }
+    .page-header h1 { margin-bottom: 0.5rem; }
+    .page-header p { font-size: 1.125rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text > p { margin-bottom: 1.25rem; }
+    .sidebar-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; position: sticky; top: 84px; }
+    .sidebar-card h3 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .detail-row { display: flex; gap: 0.75rem; padding: 0.625rem 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-muted); min-width: 80px; flex-shrink: 0; }
+    .detail-value { color: var(--text-primary); font-weight: 500; }
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; padding-bottom: 2rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot { position: absolute; left: -1.5rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); transform: translateX(-4px); }
+    .timeline-date { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+    .timeline-title { font-weight: 600; margin-bottom: 0.25rem; }
+    .timeline-org { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+    .timeline-desc { font-size: 0.875rem; }
+    .skill-bar-item { margin-bottom: 1.25rem; }
+    .skill-bar-header { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; }
+    .skill-bar-pct { color: var(--text-muted); font-weight: 400; }
+    .bar-bg { height: 6px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 1s ease; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .sidebar-card { position: static; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">Alex<span>.</span>dev</div>
+      <button class="hamburger" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <span class="section-eyebrow">Get to know me</span>
+      <h1>About me</h1>
+      <p>Full-stack developer based in Chennai, India.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>A developer who cares about the whole stack</h2>
+          <div class="divider"></div>
+          <p>I'm Alex Chen, a full-stack developer with 3 years of experience building web applications end-to-end — from designing database schemas to shipping polished, accessible front-end interfaces.</p>
+          <p>My approach is straightforward: understand the problem first, then build the simplest solution that actually solves it. I favour clean, maintainable code over clever tricks, and I care about performance and reliability just as much as I care about UI.</p>
+          <p>I got into software by building small tools to automate things that annoyed me. That curiosity has never left. I'm happiest when I'm learning something new, whether that's a new framework, a different data model, or a better way to structure an API.</p>
+          <p>Outside of code, I'm into long-distance running and cooking.</p>
+          <a href="contact.html" class="btn btn-primary" style="margin-top: 0.5rem;">Let's talk →</a>
+
+          <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">Experience</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2022 – Present</div>
+              <div class="timeline-title">Full-Stack Developer</div>
+              <div class="timeline-org">Freelance</div>
+              <p class="timeline-desc">Built and delivered web applications for clients across e-commerce, SaaS, and internal tooling. Handled everything from architecture to deployment.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2021 – 2022</div>
+              <div class="timeline-title">Junior Web Developer</div>
+              <div class="timeline-org">StartupXYZ, Chennai</div>
+              <p class="timeline-desc">Developed features in a React + Node.js codebase, improved API response times by 40%, and led the migration from REST to GraphQL.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2017 – 2021</div>
+              <div class="timeline-title">B.Tech, Computer Science</div>
+              <div class="timeline-org">Anna University, Chennai</div>
+              <p class="timeline-desc">Graduated with distinction. Final year project: a real-time collaborative code editor built with WebSockets and React.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="sidebar-card">
+            <h3>Quick facts</h3>
+            <div class="detail-row"><span class="detail-label">Location</span><span class="detail-value">Chennai, India</span></div>
+            <div class="detail-row"><span class="detail-label">Role</span><span class="detail-value">Full-Stack Dev</span></div>
+            <div class="detail-row"><span class="detail-label">Experience</span><span class="detail-value">3 years</span></div>
+            <div class="detail-row"><span class="detail-label">Available</span><span class="detail-value" style="color:#16A34A">Yes — now</span></div>
+            <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">alex@example.com</span></div>
+          </div>
+          <div class="sidebar-card" style="margin-top: 1.25rem;">
+            <h3>Core skills</h3>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>React / TypeScript</span><span class="skill-bar-pct">90%</span></div>
+              <div class="bar-bg"><div class="bar-fill" data-width="90%" style="width:0"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Node.js / Express</span><span class="skill-bar-pct">85%</span></div>
+              <div class="bar-bg"><div class="bar-fill" data-width="85%" style="width:0"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>MongoDB / PostgreSQL</span><span class="skill-bar-pct">80%</span></div>
+              <div class="bar-bg"><div class="bar-fill" data-width="80%" style="width:0"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Docker / AWS</span><span class="skill-bar-pct">70%</span></div>
+              <div class="bar-bg"><div class="bar-fill" data-width="70%" style="width:0"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">Alex<span style="color:var(--accent-light)">.</span>dev</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span>© 2024 Alex Chen</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.sidebar-card').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
